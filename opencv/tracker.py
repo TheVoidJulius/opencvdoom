@@ -1,6 +1,7 @@
 import cv2
 import mediapipe as mp
 import math
+import sys
 
 
 mp_hands = mp.solutions.hands
@@ -14,6 +15,9 @@ mp_draw = mp.solutions.drawing_utils
 
 
 cap = cv2.VideoCapture(0)
+if not cap.isOpened():
+    print("Error: could not open webcam (device 0). Is a camera connected and not in use by another app?", file=sys.stderr)
+    sys.exit(1)
 cap.set(3, 1280)  # Width
 cap.set(4, 720)  # Height
 
@@ -46,6 +50,7 @@ for x in range(2):
 while True:
     success, img = cap.read()
     if not success:
+        print("Error: failed to read a frame from the webcam.", file=sys.stderr)
         break
 
 
