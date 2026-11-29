@@ -1,0 +1,3 @@
+opencv-python>=4.5
+# tracker.py uses the legacy mp.solutions API, which was removed in mediapipe 0.10.31.
+mediapipe>=0.10,<0.10.31
